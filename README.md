@@ -23,14 +23,13 @@ php yii migrate
 php yii serve --port=8080
 ```
 
-Aplikacja wstaje pod http://localhost:8080. Działa też z `htdocs` XAMPP-a pod
-`http://localhost/dziennik-podrozy/web/`, bo ładne adresy obsługuje dołączony `web/.htaccess`.
+Aplikacja działa pod http://localhost:8080. Można ją też uruchomić z katalogu `htdocs` w XAMPP
+pod `http://localhost/dziennik-podrozy/web/`, bo przyjazne adresy obsługuje dołączony `web/.htaccess`.
 
 Konta testowe to `admin` / `admin` i `demo` / `demo`.
 
-Baza to domyślnie SQLite (`database.sqlite`, tworzona przez migracje), więc nic nie trzeba
-konfigurować. Żeby przejść na MySQL, wystarczy podmienić DSN w `config/db.php` i jeszcze raz
-puścić migracje.
+Domyślną bazą jest SQLite (`database.sqlite`, tworzona przez migracje), więc nie wymaga
+konfiguracji. Aby użyć MySQL, należy zmienić DSN w `config/db.php` i ponownie uruchomić migracje.
 
 ## REST API
 
@@ -55,8 +54,9 @@ curl -H "Content-Type: application/json" -X POST "http://localhost:8080/api/trip
   -d '{"title":"Nowa podróż","country_code":"PL","start_date":"2026-07-01","end_date":"2026-07-10","rating":5}'
 ```
 
-API celowo nie ma uwierzytelniania, żeby łatwo było je sprawdzić na zajęciach. W prawdziwym
-wdrożeniu trzeba by dodać np. `HttpBearerAuth` i ustawić `COOKIE_VALIDATION_KEY` w środowisku.
+API celowo nie ma uwierzytelniania, aby można było je łatwo sprawdzić na zajęciach. Wdrożenie
+produkcyjne wymagałoby dodania na przykład `HttpBearerAuth` i ustawienia `COOKIE_VALIDATION_KEY`
+w środowisku.
 
 ## Licencja
 
